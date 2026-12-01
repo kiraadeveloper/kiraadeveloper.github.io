@@ -1,75 +1,131 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiraadev | Link na Bio</title>
-
-<link rel="stylesheet" href="style.css">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kira | Link na Bio</title>
+  <meta name="description" content="Kira (@kiraadev_) — programação, automação e sistemas. Todas as minhas redes num lugar só.">
+  <link rel="canonical" href="https://kiraadeveloper.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kiraadeveloper.github.io/">
+  <meta property="og:title" content="Kira | Link na Bio">
+  <meta property="og:description" content="Programação, automação e sistemas. Todas as minhas redes num lugar só.">
+  <meta property="og:image" content="https://kiraadeveloper.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kira | Link na Bio">
+  <meta name="twitter:description" content="Programação, automação e sistemas. Todas as minhas redes num lugar só.">
+  <meta name="twitter:image" content="https://kiraadeveloper.github.io/assets/img/og-image.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
+  <main class="page">
 
-<div class="container fade">
+    <header class="topbar">
+      <span class="mono muted">~/kiraadev_</span>
+      <div class="topbar-right">
+        <span class="status mono muted"><span class="dot" aria-hidden="true"></span>online agora</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
 
-<button id="toggleTheme" class="theme-btn">
-<i class="fa-solid fa-moon"></i>
-</button>
+    <section class="card profile" aria-label="Perfil">
+      <img class="avatar" src="assets/img/avatar-256.webp" srcset="assets/img/avatar-128.webp 128w, assets/img/avatar-256.webp 256w" sizes="128px" alt="Foto de perfil de Kira" width="128" height="128" fetchpriority="high">
+      <div class="profile-id">
+        <h1 class="name">Kira</h1>
+        <p class="handle mono muted">@kiraadev_</p>
+      </div>
+      <p class="bio">Programação e algumas coisas aleatórias :D</p>
+      <p class="stack mono muted">Python · Flask · FastAPI · SQL · Git<br>Ciência da Computação · Automação e IA</p>
+    </section>
 
-<img src="assets/img/avatar.jpeg" class="avatar">
+    <nav class="links" aria-label="Minhas redes">
 
-<h1>Jorge Santos</h1>
-<p class="user">@kiraadev_</p>
+      <div class="tiktok" id="tiktok">
+        <button class="card link featured link-button" type="button" id="tiktokToggle" aria-expanded="false" aria-controls="tiktokPreview">
+          <span class="icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">TikTok</span>
+            <span class="link-sub">@kiraadev_ · ver perfil</span>
+          </span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
 
-<div class="status">
-    <span class="dot"></span>
-    <span id="statusText">Online agora</span>
-</div>
+        <div class="preview" id="tiktokPreview" role="region" aria-label="Prévia do perfil do TikTok">
+          <div class="preview-inner">
+            <div class="preview-card">
+              <img class="preview-avatar" src="assets/img/avatar-128.webp" alt="" width="72" height="72" loading="lazy">
+              <div class="preview-body">
+                <div class="preview-name"><b>Kira</b><span class="mono muted">kiraadev_</span></div>
+                <ul class="stats">
+                  <li><b>168</b> Seguindo</li>
+                  <li><b>1811</b> Seguidores</li>
+                  <li><b>41.2K</b> Curtidas</li>
+                </ul>
+                <a class="btn btn-solid" href="https://tiktok.com/@kiraadev_" target="_blank" rel="noopener">Seguir no TikTok</a>
+                <p class="preview-bio">Programação e algumas coisas aleatórias :D</p>
+                <a class="preview-link mono" href="https://instagram.com/matheusdeveloper_" target="_blank" rel="noopener">instagram.com/matheusdeveloper_</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<p class="desc">
-Fullstack Developer <br>
-Automação • Sistemas • Interfaces
-</p>
+      <a class="card link" href="https://github.com/kiraadeveloper" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">GitHub</span>
+          <span class="link-sub">kiraadeveloper · projetos e automações</span>
+        </span>
+        <span class="pill">Ver perfil</span>
+      </a>
 
-<div class="links">
+      <a class="card link" href="https://instagram.com/matheusdeveloper_" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">Instagram</span>
+          <span class="link-sub">@matheusdeveloper_</span>
+        </span>
+        <span class="pill">Ver perfil</span>
+      </a>
 
-<a href="https://github.com/kiraadeveloper" target="_blank" class="btn">
-<i class="fa-brands fa-github"></i> GitHub
-</a>
+      <a class="card link" href="https://wa.me/5561999535655" target="_blank" rel="noopener">
+        <span class="icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c.5 2 2.5 4 5 5"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">WhatsApp</span>
+          <span class="link-sub">Contato direto e orçamentos</span>
+        </span>
+        <span class="pill">Chamar</span>
+      </a>
 
-<a href="https://instagram.com/kiraadev_" target="_blank" class="btn">
-<i class="fa-brands fa-instagram"></i> Instagram
-</a>
+    </nav>
 
-<a href="https://wa.me/5561999535655" target="_blank" class="btn">
-<i class="fa-brands fa-whatsapp"></i> WhatsApp
-</a>
+    <section class="card about" aria-label="Sobre mim">
+      <h2 class="about-title mono">// sobre mim</h2>
+      <p>Sou estudante de Ciência da Computação e desenvolvedor Fullstack, focado em automação, construção de sistemas e interfaces modernas. Compartilho minha evolução como criador de conteúdo tech.</p>
+    </section>
 
-<a href="https://tiktok.com/@kiraadev_" target="_blank" class="btn">
-<i class="fa-brands fa-tiktok"></i> TikTok
-</a>
+    <footer class="footer mono muted">kiraadeveloper.github.io</footer>
+  </main>
 
-
-<button id="btnSobre" class="btn">
-<i class="fa-solid fa-user"></i> Sobre Mim
-</button>
-
-</div>
-
-<div id="sobre" class="sobre">
-<h2>Sobre Mim</h2>
-<p>
-Sou estudante de Ciência da Computação e desenvolvedor Fullstack,
-focado em automação, construção de sistemas e interfaces modernas.
-Compartilho minha evolução como criador de conteúdo tech.
-</p>
-</div>
-
-</div>
-
-<script src="script.js"></script>
-
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
