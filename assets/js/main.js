@@ -29,14 +29,25 @@
   });
 })();
 
-// Prévia do perfil do TikTok: abre ao passar o mouse (CSS) e fixa/desfixa ao clicar ou tocar.
+// Prévia do perfil de cada rede (.network): abre ao passar o mouse (CSS) e
+// fixa/desfixa ao clicar ou tocar. Só uma prévia fica fixada por vez.
 (function () {
-  var box = document.getElementById("tiktok");
-  var toggle = document.getElementById("tiktokToggle");
-  if (!box || !toggle) return;
+  var networks = document.querySelectorAll(".network");
 
-  toggle.addEventListener("click", function () {
-    var open = box.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
+  function setOpen(box, open) {
+    box.classList.toggle("open", open);
+    var toggle = box.querySelector(".link-button");
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  networks.forEach(function (box) {
+    var toggle = box.querySelector(".link-button");
+    if (!toggle) return;
+
+    toggle.addEventListener("click", function () {
+      var willOpen = !box.classList.contains("open");
+      networks.forEach(function (other) { setOpen(other, false); });
+      setOpen(box, willOpen);
+    });
   });
 })();
