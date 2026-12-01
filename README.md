@@ -1,59 +1,47 @@
-# 🔗 Kiraadev | Link na Bio
+# Kira | Link na Bio
 
-Landing page minimalista estilo **Link in Bio**, desenvolvida para centralizar redes sociais, contatos e presença online em uma única página.
+Página estilo **link in bio** com o perfil e as redes em um só lugar: TikTok, GitHub, Instagram e WhatsApp.
 
-Projeto criado inicialmente para uso pessoal e evolução para modelo **SaaS vendável**.
-
----
-
-## 🚀 Demonstração
 🌐 https://kiraadeveloper.github.io
 
----
+## Funcionalidades
 
-## 🧠 Sobre o Projeto
-Página responsiva com foco em:
+- Foto de perfil central, nome, @ e bio
+- Prévia do perfil do TikTok: abre ao passar o mouse e fixa ao clicar ou tocar
+- Tema escuro e claro, com a escolha salva no navegador (usa a preferência do sistema na primeira visita)
+- Layout responsivo, pensado primeiro para celular
+- Meta tags para prévia de compartilhamento (Open Graph e Twitter card), favicon e ícone para tela inicial
+- Sem dependências: HTML, CSS e JavaScript puros
 
-- Visual moderno e minimalista
-- Tema Dark/Light
-- Animações leves
-- Performance rápida
-- Estrutura reutilizável para clientes futuros
+## Tecnologias
 
-Ideal para:
-- Desenvolvedores
-- Criadores de conteúdo
-- Profissionais autônomos
-- Portfólios pessoais
+HTML5, CSS3 e JavaScript, fontes Inter e JetBrains Mono (Google Fonts), ícones em SVG inline e deploy no GitHub Pages.
 
----
+## Estrutura
 
-## ⚙️ Funcionalidades
+```
+├── index.html
+└── assets/
+    ├── css/style.css
+    ├── js/main.js
+    └── img/
+        ├── avatar.png, avatar-256.webp, avatar-128.webp
+        ├── favicon-64.png, apple-touch-icon.png
+        └── og-image.png
+```
 
-✅ Tema escuro e claro  
-✅ Status online  
-✅ Avatar com animação  
-✅ Botões sociais interativos  
-✅ Design responsivo  
-✅ Animações suaves  
-✅ Estrutura preparada para SaaS  
+## Como rodar localmente
 
----
+Abra o `index.html` no navegador. Não precisa de build nem de servidor.
 
-## 🧰 Tecnologias Utilizadas
+## Como editar
 
-### 🎨 Front-end
-- HTML5
-- CSS3
-- JavaScript
+- **Links e textos:** direto no `index.html`.
+- **Cores e tema:** variáveis no início de `assets/css/style.css` (`:root` para o escuro, `:root[data-theme="light"]` para o claro).
+- **Foto:** troque os arquivos de `assets/img/` mantendo os nomes.
 
-### 🧩 Extras
-- Font Awesome Icons
-- GitHub Pages (Deploy)
-- Design responsivo
-- UI minimalista
+## Ideias futuras
 
----
-
-## 📁 Estrutura do Projeto
-
+- Mover os links para um arquivo de configuração, para reaproveitar a página com outros clientes
+- Seção de projetos
+- Contador de cliques
