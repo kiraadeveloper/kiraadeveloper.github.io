@@ -29,6 +29,74 @@
   });
 })();
 
+// GitHub ao vivo: busca os números na API pública. Se falhar (sem internet,
+// limite de requisições), a página segue com os valores escritos no HTML.
+(function () {
+  var USER = "kiraadeveloper";
+  var CACHE_KEY = "linknabio-gh";
+  var MAX_AGE = 60 * 60 * 1000; // 1 hora
+
+  function setAll(name, value) {
+    document.querySelectorAll('[data-gh="' + name + '"]').forEach(function (el) {
+      el.textContent = value;
+    });
+  }
+
+  function show(name) {
+    document.querySelectorAll('[data-gh-item="' + name + '"]').forEach(function (el) {
+      el.hidden = false;
+    });
+  }
+
+  function render(data) {
+    if (typeof data.repos === "number") setAll("repos", String(data.repos));
+    if (data.langs && data.langs.length) {
+      setAll("langs-count", String(data.langs.length));
+      setAll("langs", data.langs.slice(0, 3).join(" · "));
+      show("langs");
+    }
+  }
+
+  function readCache() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return Date.now() - parsed.at < MAX_AGE ? parsed.data : null;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(data) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* sem cache */ }
+  }
+
+  function getJSON(url) {
+    return fetch(url, { headers: { Accept: "application/vnd.github+json" } }).then(function (res) {
+      if (!res.ok) throw new Error("GitHub API " + res.status);
+      return res.json();
+    });
+  }
+
+  var cached = readCache();
+  if (cached) { render(cached); return; }
+  if (!window.fetch) return;
+
+  Promise.all([
+    getJSON("https://api.github.com/users/" + USER),
+    getJSON("https://api.github.com/users/" + USER + "/repos?per_page=100&sort=pushed")
+  ]).then(function (results) {
+    var counts = {};
+    results[1].forEach(function (repo) {
+      if (repo.fork || !repo.language) return;
+      counts[repo.language] = (counts[repo.language] || 0) + 1;
+    });
+    var langs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var data = { repos: results[0].public_repos, langs: langs };
+    render(data);
+    writeCache(data);
+  }).catch(function () { /* mantém os valores do HTML */ });
+})();
+
 // Prévia do perfil de cada rede (.network): abre ao passar o mouse (CSS) e
 // fixa/desfixa ao clicar ou tocar. Só uma prévia fica fixada por vez.
 (function () {
