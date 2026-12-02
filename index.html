@@ -83,16 +83,37 @@
         </div>
       </div>
 
-      <a class="card link" href="https://github.com/kiraadeveloper" target="_blank" rel="noopener">
-        <span class="icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
-        </span>
-        <span class="link-text">
-          <span class="link-title">GitHub</span>
-          <span class="link-sub">kiraadeveloper · projetos e automações</span>
-        </span>
-        <span class="pill">Ver perfil</span>
-      </a>
+      <div class="network" data-network="github">
+        <button class="card link link-button" type="button" aria-expanded="false" aria-controls="preview-github">
+          <span class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
+          </span>
+          <span class="link-text">
+            <span class="link-title">GitHub</span>
+            <span class="link-sub">kiraadeveloper · <span data-gh="repos">7</span> repositórios</span>
+          </span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="preview" id="preview-github" role="region" aria-label="Prévia do perfil do GitHub">
+          <div class="preview-inner">
+            <div class="preview-card">
+              <img class="preview-avatar" src="assets/img/gh-avatar.webp" alt="" width="72" height="72" loading="lazy">
+              <div class="preview-body">
+                <div class="preview-name"><b>kiraadeveloper</b></div>
+                <ul class="stats">
+                  <li><b data-gh="repos">7</b> Repositórios</li>
+                  <li data-gh-item="langs" hidden><b data-gh="langs-count"></b> Linguagens</li>
+                </ul>
+                <a class="btn btn-solid" href="https://github.com/kiraadeveloper" target="_blank" rel="noopener">Ver perfil no GitHub</a>
+                <p class="preview-bio">FullStack Developer · Python · Sistemas · Automação</p>
+                <p class="preview-link mono" data-gh-item="langs" hidden>Mais usadas: <span data-gh="langs"></span></p>
+                <a class="preview-link mono" href="https://github.com/kiraadeveloper?tab=repositories" target="_blank" rel="noopener">github.com/kiraadeveloper?tab=repositories</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="network" data-network="instagram">
         <button class="card link link-button" type="button" aria-expanded="false" aria-controls="preview-instagram">
