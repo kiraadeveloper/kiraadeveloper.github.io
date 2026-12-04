@@ -1,4 +1,4 @@
-# Matheus | Link na Bio
+# Jorge Santos | Link na Bio
 
 Página estilo **link in bio** com o perfil e as redes em um só lugar: TikTok, GitHub, Instagram e WhatsApp.
 
